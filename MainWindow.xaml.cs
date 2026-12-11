@@ -12,6 +12,7 @@ using System.IO;
 using System.Collections.Generic;
 using System.Text.Json;
 using System.Text.Encodings.Web;
+using System.Security.AccessControl;
 
 namespace KonyvekAsztAlk
 {
@@ -70,5 +71,15 @@ namespace KonyvekAsztAlk
             KonyvDataGrid.Items.Refresh();
             Kiir();
         }
+        private void TorlesButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (KonyvDataGrid.SelectedItem is Konyv kivalasztottKonyv)
+            {
+                konyvek.Remove(kivalasztottKonyv);
+                KonyvDataGrid.Items.Refresh();
+                Kiir();
+            }
+        }
+
     }
 }

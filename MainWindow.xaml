@@ -11,7 +11,7 @@
             <ColumnDefinition Width="200" />
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
-        <DataGrid x:Name="KonyvDataGrid" Grid.Column="1" AutoGenerateColumns="True"/>
+        <DataGrid x:Name="KonyvDataGrid" Grid.Column="1" AutoGenerateColumns="True" SelectionChanged="kivalaszt"/>
         <StackPanel Grid.Column="0" Margin="10">
             <Label Content="Cím" Margin="0,0,0,3"/>
             <TextBox x:Name="CimTextBox" Margin="0,0,0,3"/>
@@ -32,9 +32,9 @@
             <Label Content="Elkészült?" Margin="0,0,0,3"/>
             <RadioButton x:Name="ElkeszultRadioButton" Content="Igen" GroupName="Elkeszult" Margin="0,0,0,3"/>
             <RadioButton x:Name="NemElkeszultRadioButton" Content="Nem" GroupName="Elkeszult" Margin="0,0,0,3"/>
-            <Button x:Name="HozzaadasButton" Content="Hozzáadás" Margin="0,0,0,3"/>
-            <Button x:Name="ModositasButton" Content="Módosítás" Margin="0,0,0,3" />
-            <Button x:Name="TorlesButton" Content="Törlés" Margin="0,0,0,3" />
+            <Button x:Name="HozzaadasButton" Content="Hozzáadás" Margin="0,0,0,3" Click="HozzaadasButton_Click"/>
+            <Button x:Name="ModositasButton" Content="Módosítás" Margin="0,0,0,3"  Click="ModositasButton_Click"/>
+            <Button x:Name="TorlesButton" Content="Törlés" Margin="0,0,0,3" Click="TorlesButton_Click"/>
         </StackPanel>
     </Grid>
 </Window>
