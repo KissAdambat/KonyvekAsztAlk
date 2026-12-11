@@ -8,17 +8,17 @@ namespace KonyvekAsztAlk
     public class Kiado
     {
         public string nev { get; set; }
-        public int kiadas_eve { get; set; }
+        public int kiadas_ev { get; set; }
         public string orszag { get; set; }
 
         public override string ToString()
         {
-            return $"{nev} ({kiadas_eve}, {orszag})";
+            return $"{nev} ({kiadas_ev}, {orszag})";
         }
-        public Kiado(string nev, int kiadas_eve, string orszag)
+        public Kiado(string nev, int kiadas_ev, string orszag)
         {
             this.nev = nev;
-            this.kiadas_eve = kiadas_eve;
+            this.kiadas_ev = kiadas_ev;
             this.orszag = orszag;
         }
     }

@@ -5,13 +5,25 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:KonyvekAsztAlk"
         mc:Ignorable="d"
-        Title="Könyvek" Height="600" Width="800">
+        Title="Könyvek" Height="600" Width="1200">
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="200" />
+            <ColumnDefinition Width="300" />
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
-        <DataGrid x:Name="KonyvDataGrid" Grid.Column="1" AutoGenerateColumns="True" SelectionChanged="kivalaszt"/>
+        <DataGrid x:Name="KonyvDataGrid" Grid.Column="1" AutoGenerateColumns="False" IsReadOnly="True" SelectionChanged="kivalaszt">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Cím" Binding="{Binding cim}" />
+                <DataGridTextColumn Header="Szerzők" Binding="{Binding SzerzokSzoveg}" />
+                <DataGridTextColumn Header="Kiadó" Binding="{Binding kiado.nev}" />
+                <DataGridTextColumn Header="Kiadás éve" Binding="{Binding kiado.kiadas_ev}" />
+                <DataGridTextColumn Header="Ország" Binding="{Binding kiado.orszag}" />
+                <DataGridTextColumn Header="Oldalszám" Binding="{Binding oldalszam}" />
+                <DataGridTextColumn Header="Kategóriák" Binding="{Binding KategoriakSzoveg}" />
+                <DataGridTextColumn Header="Ár" Binding="{Binding ar, StringFormat={}{0:N0} Ft}" />
+                <DataGridCheckBoxColumn Header="Elkészült" Binding="{Binding elkeszult}" />
+            </DataGrid.Columns>
+        </DataGrid>
         <StackPanel Grid.Column="0" Margin="10">
             <Label Content="Cím" Margin="0,0,0,3"/>
             <TextBox x:Name="CimTextBox" Margin="0,0,0,3"/>
