@@ -13,7 +13,7 @@ namespace KonyvekAsztAlk
 
         public override string ToString()
         {
-            return $"{nev} ({kiadas_ev}, {orszag})";
+            return nev+""+kiadas_ev+""+orszag;
         }
         public Kiado(string nev, int kiadas_ev, string orszag)
         {

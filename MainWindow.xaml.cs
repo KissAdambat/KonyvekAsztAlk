@@ -73,42 +73,42 @@ namespace KonyvekAsztAlk
         }
         private void TorlesButton_Click(object sender, RoutedEventArgs e)
         {
-            if (KonyvDataGrid.SelectedItem is Konyv kivalasztottKonyv)
+            if (KonyvDataGrid.SelectedItem is Konyv k)
             {
-                konyvek.Remove(kivalasztottKonyv);
+                konyvek.Remove(k);
                 KonyvDataGrid.Items.Refresh();
                 Kiir();
             }
         }
         private void kivalaszt(object sender, SelectionChangedEventArgs e)
         {
-            if (KonyvDataGrid.SelectedItem is Konyv kivalasztottKonyv)
+            if (KonyvDataGrid.SelectedItem is Konyv k)
             {
-                CimTextBox.Text = kivalasztottKonyv.cim;
-                SzerzokTextBox.Text = string.Join(", ", kivalasztottKonyv.szerzok);
-                KiadoNevTextBox.Text = kivalasztottKonyv.kiado.nev;
-                KiadoKiadasiEvTextBox.Text = kivalasztottKonyv.kiado.kiadas_ev.ToString();
-                KiadoOrszagTextBox.Text = kivalasztottKonyv.kiado.orszag;
-                OldalszamTextBox.Text = kivalasztottKonyv.oldalszam.ToString();
-                KategoriakTextBox.Text = string.Join(", ", kivalasztottKonyv.kategoriak);
-                ArTextBox.Text = kivalasztottKonyv.ar.ToString();
-                ElkeszultRadioButton.IsChecked = kivalasztottKonyv.elkeszult;
-                NemElkeszultRadioButton.IsChecked = !kivalasztottKonyv.elkeszult;
+                CimTextBox.Text = k.cim;
+                SzerzokTextBox.Text = string.Join(", ", k.szerzok);
+                KiadoNevTextBox.Text = k.kiado.nev;
+                KiadoKiadasiEvTextBox.Text = k.kiado.kiadas_ev.ToString();
+                KiadoOrszagTextBox.Text = k.kiado.orszag;
+                OldalszamTextBox.Text = k.oldalszam.ToString();
+                KategoriakTextBox.Text = string.Join(", ", k.kategoriak);
+                ArTextBox.Text = k.ar.ToString();
+                ElkeszultRadioButton.IsChecked = k.elkeszult;
+                NemElkeszultRadioButton.IsChecked = !k.elkeszult;
             }
         }
         private void ModositasButton_Click(object sender, RoutedEventArgs e)
         {
-            if (KonyvDataGrid.SelectedItem is Konyv kivalasztottKonyv)
+            if (KonyvDataGrid.SelectedItem is Konyv k)
             {
-                kivalasztottKonyv.cim = CimTextBox.Text;
-                kivalasztottKonyv.szerzok = new List<string>(SzerzokTextBox.Text.Split(","));
-                kivalasztottKonyv.kiado.nev = KiadoNevTextBox.Text;
-                kivalasztottKonyv.kiado.kiadas_ev = int.Parse(KiadoKiadasiEvTextBox.Text);
-                kivalasztottKonyv.kiado.orszag = KiadoOrszagTextBox.Text;
-                kivalasztottKonyv.oldalszam = int.Parse(OldalszamTextBox.Text);
-                kivalasztottKonyv.kategoriak = new List<string>(KategoriakTextBox.Text.Split(","));
-                kivalasztottKonyv.ar = int.Parse(ArTextBox.Text);
-                kivalasztottKonyv.elkeszult = ElkeszultRadioButton.IsChecked == true;
+                k.cim = CimTextBox.Text;
+                k.szerzok = new List<string>(SzerzokTextBox.Text.Split(","));
+                k.kiado.nev = KiadoNevTextBox.Text;
+                k.kiado.kiadas_ev = int.Parse(KiadoKiadasiEvTextBox.Text);
+                k.kiado.orszag = KiadoOrszagTextBox.Text;
+                k.oldalszam = int.Parse(OldalszamTextBox.Text);
+                k.kategoriak = new List<string>(KategoriakTextBox.Text.Split(","));
+                k.ar = int.Parse(ArTextBox.Text);
+                k.elkeszult = ElkeszultRadioButton.IsChecked == true;
                 KonyvDataGrid.Items.Refresh();
                 Kiir();
             }
