@@ -11,6 +11,7 @@ using System.Windows.Shapes;
 using System.IO;
 using System.Collections.Generic;
 using System.Text.Json;
+using System.Text.Encodings.Web;
 
 namespace KonyvekAsztAlk
 {
@@ -39,6 +40,35 @@ namespace KonyvekAsztAlk
             {
                 MessageBox.Show("Hiba" + e.Message);
             }
+        }
+
+        public void Kiir()
+        {
+            var options = new JsonSerializerOptions 
+            { 
+                WriteIndented = true,
+                Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+            };
+            string falj = JsonSerializer.Serialize(konyvek, options);
+            File.WriteAllText("konyvek.json", falj);
+        }
+
+        private void HozzaadasButton_Click(object sender, RoutedEventArgs e)
+        {
+            string cim = CimTextBox.Text;
+            List<string> szerzok = new List<string>(SzerzokTextBox.Text.Split(","));
+            string kiadoNev = KiadoNevTextBox.Text;
+            int kiadasEv = int.Parse(KiadoKiadasiEvTextBox.Text);
+            string orszag = KiadoOrszagTextBox.Text;
+            Kiado kiado = new Kiado(kiadoNev, kiadasEv, orszag);
+            int oldalszam = int.Parse(OldalszamTextBox.Text);
+            List<string> kategoriak = new List<string>(KategoriakTextBox.Text.Split(","));
+            int ar = int.Parse(ArTextBox.Text);
+            bool elkeszult = ElkeszultRadioButton.IsChecked == true;
+            Konyv ujKonyv = new Konyv(cim, szerzok, kiado, oldalszam, kategoriak, ar, elkeszult);
+            konyvek.Add(ujKonyv);
+            KonyvDataGrid.Items.Refresh();
+            Kiir();
         }
     }
 }

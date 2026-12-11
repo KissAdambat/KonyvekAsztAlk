@@ -5,12 +5,36 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:KonyvekAsztAlk"
         mc:Ignorable="d"
-        Title="Könyvek" Height="450" Width="800">
+        Title="Könyvek" Height="600" Width="800">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="200" />
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
         <DataGrid x:Name="KonyvDataGrid" Grid.Column="1" AutoGenerateColumns="True"/>
+        <StackPanel Grid.Column="0" Margin="10">
+            <Label Content="Cím" Margin="0,0,0,3"/>
+            <TextBox x:Name="CimTextBox" Margin="0,0,0,3"/>
+            <Label Content="Szerzők (ha több van vesszővel elválasztva)" Margin="0,0,0,3"/>
+            <TextBox x:Name="SzerzokTextBox" Margin="0,0,0,3"/>
+            <Label Content="Kiadó Neve" Margin="0,0,0,3"/>
+            <TextBox x:Name="KiadoNevTextBox" Margin="0,0,0,3"/>
+            <Label Content="Kiadás éve" Margin="0,0,0,3"/>
+            <TextBox x:Name="KiadoKiadasiEvTextBox" Margin="0,0,0,3"/>
+            <Label Content="Ország" Margin="0,0,0,3"/>
+            <TextBox x:Name="KiadoOrszagTextBox" Margin="0,0,0,3"/>
+            <Label Content="Oldalszám" Margin="0,0,0,3"/>
+            <TextBox x:Name="OldalszamTextBox" Margin="0,0,0,3"/>
+            <Label Content="Kategóriák (ha több van vesszővel elválasztva)" Margin="0,0,0,3"/>
+            <TextBox x:Name="KategoriakTextBox" Margin="0,0,0,3"/>
+            <Label Content="Ár" Margin="0,0,0,3"/>
+            <TextBox x:Name="ArTextBox" Margin="0,0,0,3"/>
+            <Label Content="Elkészült?" Margin="0,0,0,3"/>
+            <RadioButton x:Name="ElkeszultRadioButton" Content="Igen" GroupName="Elkeszult" Margin="0,0,0,3"/>
+            <RadioButton x:Name="NemElkeszultRadioButton" Content="Nem" GroupName="Elkeszult" Margin="0,0,0,3"/>
+            <Button x:Name="HozzaadasButton" Content="Hozzáadás" Margin="0,0,0,3"/>
+            <Button x:Name="ModositasButton" Content="Módosítás" Margin="0,0,0,3" />
+            <Button x:Name="TorlesButton" Content="Törlés" Margin="0,0,0,3" />
+        </StackPanel>
     </Grid>
 </Window>

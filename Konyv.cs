@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Text.Json.Serialization;
 
 namespace KonyvekAsztAlk
 {
@@ -20,8 +21,6 @@ namespace KonyvekAsztAlk
             this.kiadas_eve = kiadas_eve;
             this.orszag = orszag;
         }
-
-
     }
     public class Konyv
     {
@@ -42,5 +41,10 @@ namespace KonyvekAsztAlk
             this.ar = ar;
             this.elkeszult = elkeszult;
         }
+        [JsonIgnore]
+        public string SzerzokSzoveg => string.Join(", ", szerzok);
+
+        [JsonIgnore]
+        public string KategoriakSzoveg => string.Join(", ", kategoriak);
     }
 }
